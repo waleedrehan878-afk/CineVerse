@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <title>CineVerse — Discover your next favourite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CineVerse home"><span class="brand-mark">C</span> CINE<span>VERSE</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-section="home">Home</button>
+      <button class="nav-link" data-section="movies">Movies</button>
+      <button class="nav-link" data-section="tv">TV Shows</button>
+      <button class="nav-link" data-section="anime">Anime</button>
+      <button class="nav-link" data-section="watchlist">My List</button>
+    </nav>
+    <div class="top-actions">
+      <label class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search titles..." autocomplete="off">
+      </label>
+      <button class="avatar" title="Demo profile" aria-label="Demo profile">CV</button>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT WATCH STARTS HERE</p>
+        <h1>Find your next<br><em>favourite story.</em></h1>
+        <p class="hero-copy">Explore films, series and anime in one place. Save the titles you love and discover something new.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" id="exploreBtn">Explore titles <span>→</span></button>
+          <button class="btn btn-quiet" id="heroInfoBtn">About CineVerse</button>
+        </div>
+        <div class="hero-meta"><span>FILMS</span><i></i><span>SERIES</span><i></i><span>ANIME</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-disc"><div class="disc-core">CV</div></div>
+        <div class="art-glow"></div>
+        <span class="floating-tag tag-one">DISCOVER</span>
+        <span class="floating-tag tag-two">YOUR UNIVERSE</span>
+      </div>
+      <div class="hero-bottom"><span>CURATED FOR YOUR NEXT MOVIE NIGHT</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="content-section" id="catalogue">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="sectionEyebrow">HANDPICKED FOR YOU</p><h2 id="sectionTitle">Trending discoveries</h2></div>
+        <div class="filter-area">
+          <select id="genreFilter" aria-label="Filter by genre">
+            <option value="all">All genres</option>
+            <option>Action</option><option>Adventure</option><option>Animation</option>
+            <option>Comedy</option><option>Drama</option><option>Fantasy</option>
+            <option>Science Fiction</option><option>Thriller</option>
+          </select>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip selected" data-filter="all">All</button>
+        <button class="chip" data-filter="movie">Movies</button>
+        <button class="chip" data-filter="tv">TV Shows</button>
+        <button class="chip" data-filter="anime">Anime</button>
+      </div>
+      <div class="movie-grid" id="movieGrid" aria-live="polite"></div>
+      <div class="empty-state hidden" id="emptyState"><div>✦</div><h3>No titles found</h3><p>Try another search or change your filters.</p><button class="btn btn-quiet" id="clearFilters">Clear filters</button></div>
+    </section>
+
+    <section class="feature-strip">
+      <div class="feature-icon">✦</div>
+      <div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h2>Keep your next watch close.</h2><p>Save films, shows and anime to your list. Your list stays on this device in this starter version.</p></div>
+      <button class="btn btn-outline" data-go="watchlist">Open my list <span>→</span></button>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#"><span class="brand-mark">C</span> CINE<span>VERSE</span></a>
+    <p>Discover stories. Find your next favourite.</p>
+    <small>Demo website. CineVerse does not host or stream films or television episodes.</small>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="details-modal">
+      <button class="modal-close" id="modalClose" aria-label="Close details">×</button>
+      <div class="modal-art" id="modalArt"><span class="modal-art-label">CINEVERSE</span></div>
+      <div class="modal-body">
+        <p class="eyebrow" id="modalType">FEATURED TITLE</p>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-meta" id="modalMeta"></div>
+        <p id="modalDescription"></p>
+        <div class="modal-actions"><button class="btn btn-primary" id="modalSave">＋ Add to My List</button><button class="btn btn-quiet" id="modalCloseSecondary">Close</button></div>
+        <p class="modal-note">Availability varies by country. Use authorised streaming services to watch this title.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
